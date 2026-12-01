@@ -32,3 +32,10 @@ The main trade-off is that `expires` is returned as the raw string rather than a
 - Unknown attributes are ignored rather than throwing.
 - `Max-Age` is returned as a number when it is a valid integer, and as the original string otherwise. `0` and negative values are preserved.
 - `parseSetCookieList` splits on commas outside quoted strings, so it can handle multiple cookies in one header value.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
